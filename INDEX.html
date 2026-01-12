@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Sorry, Shizuka</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:radial-gradient(circle at top,#3b0a2a,#12010a);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  color:#ffd6e8;
+  padding:20px;
+}
+
+.card{
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(14px);
+  border-radius:22px;
+  padding:30px 22px;
+  max-width:420px;
+  width:100%;
+  text-align:center;
+  box-shadow:0 0 45px rgba(255,105,180,.35);
+  animation:fadeIn 1.8s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.name{
+  font-size:30px;
+  font-weight:600;
+  margin-bottom:12px;
+  color:#ff9acb;
+  text-shadow:0 0 12px rgba(255,154,203,.7);
+  min-height:40px;
+}
+
+h1{
+  font-size:22px;
+  margin-bottom:14px;
+}
+
+p{
+  font-size:14px;
+  line-height:1.7;
+  margin-bottom:18px;
+}
+
+button{
+  padding:11px 24px;
+  border:none;
+  border-radius:24px;
+  font-size:14px;
+  cursor:pointer;
+  margin:6px 4px;
+}
+
+.yes{
+  background:#ff5fa2;
+  color:white;
+}
+
+.no{
+  background:transparent;
+  border:1px solid #ff8fbf;
+  color:#ffb3d9;
+}
+
+.music{
+  position:fixed;
+  bottom:16px;
+  left:50%;
+  transform:translateX(-50%);
+  background:rgba(255,255,255,.12);
+  padding:8px 16px;
+  border-radius:30px;
+  font-size:12px;
+  cursor:pointer;
+}
+
+.heart{
+  position:absolute;
+  color:#ff6fae;
+  animation:float 7s infinite ease-in;
+  opacity:.7;
+  pointer-events:none;
+}
+
+@keyframes float{
+  0%{transform:translateY(0);opacity:0}
+  20%{opacity:.8}
+  100%{transform:translateY(-900px);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+
+  <div class="name" id="name"></div>
+
+  <h1>I'm really sorry 💔</h1>
+
+  <p>
+    Mujhse jo bhi galti hui,
+    woh jaan-bujh kar nahi thi.
+    Agar mere words ya actions se
+    tumhe hurt hua,
+    toh dil se maafi chahta hoon.
+  </p>
+
+  <p>
+    Tumhari feelings mere liye important hain.
+    Tumhari respect aur peace
+    mere liye sabse upar hai.
+  </p>
+
+  <button class="yes" onclick="forgive()">It's okay 🤍</button>
+  <button class="no">I need time</button>
+
+</div>
+
+<!-- Music Button -->
+<div class="music" onclick="playSong()">🎵 Play “On The Floor”</div>
+
+<!-- Audio File -->
+<audio id="bgSong">
+  <source src="on-the-floor.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* Name typing animation */
+const nameText = "Shizuka";
+let i = 0;
+function typeName(){
+  if(i < nameText.length){
+    document.getElementById("name").innerHTML += nameText.charAt(i);
+    i++;
+    setTimeout(typeName, 160);
+  }
+}
+typeName();
+
+/* Play song */
+function playSong(){
+  const song = document.getElementById("bgSong");
+  song.volume = 0.8;
+  song.play();
+  document.querySelector(".music").innerHTML = "🎶 Playing for Shizuka";
+}
+
+/* Forgive button */
+function forgive(){
+  document.getElementById("card").innerHTML = `
+    <div class="name">Shizuka 💗</div>
+    <h1>Thank you</h1>
+    <p>
+      Tumhara yeh ek small sa gesture
+      mere liye bahut meaning rakhta hai.
+    </p>
+    <p>
+      Main promise karta hoon —
+      aage se zyada care,
+      zyada respect,
+      aur zyada samajhdari ke saath rahunga.
+    </p>
+  `;
+}
+
+/* Floating hearts */
+function createHeart(){
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "❤";
+  h.style.left = Math.random()*100 + "vw";
+  h.style.bottom = "-20px";
+  h.style.fontSize = (14 + Math.random()*20) + "px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),7000);
+}
+setInterval(createHeart,500);
+</script>
+
+</body>
+</html>
